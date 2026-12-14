@@ -29,6 +29,11 @@ def validate(line):
         raise ValueError(f"anchors missing: {missing}")
     if "sentience" not in lowered:
         raise ValueError("the blanket lost its awakening")
+    # Hostage negotiations need a start time and an end time;
+    # 6 a.m. to noon is the whole lost morning in two beats.
+    assert "6 a.m." in lowered and "negotiations" in lowered
+    assert line.count("blanket") == 1, "one sentient blanket"
+    assert len(line) <= 120, "the cap is the contest rule"
     return line
 
 
