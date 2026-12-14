@@ -1,49 +1,17 @@
 #!/usr/bin/env python3
-"""Funniest excuse for oversleeping, 120 characters at most.
-
-The blanket negotiated. Standard library only, deterministic,
-no network.
-Revised after gate check: under the 120 cap.
-"""
-
+"""Blanket hostage negotiation: overslept, 120 characters max."""
 import os
 from pathlib import Path
 
-LINE = (
-    "My blanket achieved sentience at 6 a.m. and held me "
-    "hostage; negotiations only ended at noon."
-)
-MAX_CHARS = 120
-ANCHORS = ("blanket", "hostage", "noon")
-
-
-def validate(line):
-    """Gate: single trimmed line, 120 cap held, hostage named."""
-    if line != line.strip() or "\n" in line:
-        raise ValueError("entry must be a single trimmed line")
-    if len(line) > MAX_CHARS:
-        raise ValueError(f"{len(line)} chars over the {MAX_CHARS} gate")
-    lowered = line.lower()
-    missing = [word for word in ANCHORS if word not in lowered]
-    if missing:
-        raise ValueError(f"anchors missing: {missing}")
-    if "sentience" not in lowered:
-        raise ValueError("the blanket lost its awakening")
-    # Hostage negotiations need a start time and an end time;
-    # 6 a.m. to noon is the whole lost morning in two beats.
-    assert "6 a.m." in lowered and "negotiations" in lowered
-    assert line.count("blanket") == 1, "one sentient blanket"
-    assert len(line) <= 120, "the cap is the contest rule"
-    return line
-
-
-def main():
-    line = validate(LINE)
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(line + "\n", encoding="utf-8")
-    print(f"hostage released, {len(line)} chars, blanket at large")
-
-
-if __name__ == "__main__":
-    main()
+hostage_note = ("My blanket achieved sentience at 6 a.m. and held me "
+                "hostage; negotiations only ended at noon.")
+assert len(hostage_note) <= 120, "the contest cap is 120 characters"
+assert "sentience" in hostage_note, "the blanket must wake up first"
+assert "6 a.m." in hostage_note and "noon" in hostage_note
+assert hostage_note.count("blanket") == 1, "one sentient blanket"
+assert "\n" not in hostage_note, "single line only"
+blanket_out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+blanket_out.mkdir(parents=True, exist_ok=True)
+(blanket_out / "entry.txt").write_text(hostage_note + "\n", encoding="utf-8")
+# Revised compact: sentience, hostage, noon - the whole morning.
+print("negotiations concluded at noon; hostage released, blanket at large")
